@@ -1,8 +1,8 @@
 import type { Calc, CategorySlug } from '../types';
 
 // Клиентская подгрузка: на странице калькулятора грузится только модуль его категории.
-/** Калькуляторы из more10–more17, разложенные по категориям */
-const ext = async (c: CategorySlug) => [...(await import('./more10')).MORE10_ALL, ...(await import('./more11')).MORE11_ALL, ...(await import('./more12')).MORE12_ALL, ...(await import('./more13')).MORE13_ALL, ...(await import('./more14')).MORE14_ALL, ...(await import('./more15')).MORE15_ALL, ...(await import('./more16')).MORE16_ALL, ...(await import('./more17')).MORE17_ALL].filter((x) => x.category === c);
+/** Калькуляторы из more10–more19, разложенные по категориям */
+const ext = async (c: CategorySlug) => [...(await import('./more10')).MORE10_ALL, ...(await import('./more11')).MORE11_ALL, ...(await import('./more12')).MORE12_ALL, ...(await import('./more13')).MORE13_ALL, ...(await import('./more14')).MORE14_ALL, ...(await import('./more15')).MORE15_ALL, ...(await import('./more16')).MORE16_ALL, ...(await import('./more17')).MORE17_ALL, ...(await import('./more18')).MORE18_ALL, ...(await import('./more19')).MORE19_ALL].filter((x) => x.category === c);
 
 const L: Record<CategorySlug, () => Promise<Calc[]>> = {
   finance: async () => [...(await import('./finance')).FINANCE, ...(await import('./more')).MORE_FINANCE, ...(await import('./more2')).MORE2_FINANCE, ...(await import('./finance3')).FINANCE3, ...(await import('./more5')).MORE5_FINANCE, ...(await import('./more8')).MORE8_FIN, ...(await ext('finance'))],

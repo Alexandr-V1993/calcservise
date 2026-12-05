@@ -44,6 +44,8 @@ import { MORE14_ALL } from './more14';
 import { MORE15_ALL } from './more15';
 import { MORE16_ALL } from './more16';
 import { MORE17_ALL } from './more17';
+import { MORE18_ALL } from './more18';
+import { MORE19_ALL } from './more19';
 import { SEO_EXTRA } from './seo-extra';
 
 const RAW: Calc[] = [
@@ -67,6 +69,8 @@ const RAW: Calc[] = [
   ...MORE15_ALL,
   ...MORE16_ALL,
   ...MORE17_ALL,
+  ...MORE18_ALL,
+  ...MORE19_ALL,
 ];
 export const CALCS: Calc[] = RAW.map((c) => (SEO_EXTRA[c.slug] ? { ...c, ...SEO_EXTRA[c.slug] } : c));
 

@@ -57,6 +57,21 @@ export function resolveDefault(d: string): string {
   }
   const dw = /^nextdow:(\d)$/.exec(d);
   if (dw) { const x = new Date(); x.setDate(x.getDate() + ((+dw[1] - x.getDay() + 7) % 7)); return iso(x); }
+  // n-й день недели месяца: nth:MM:DOW:N (N = 1…4, 9 — последний), ближайший российский праздник: nexthol
+  const nt = /^nth:(\d{2}):(\d):(\d)$/.exec(d);
+  if (nt) {
+    const mo = +nt[1] - 1, wd = +nt[2], k = +nt[3];
+    const at = (y: number) => { if (k === 9) { const last = new Date(y, mo + 1, 0); return new Date(y, mo, last.getDate() - ((last.getDay() - wd + 7) % 7)); } const f = new Date(y, mo, 1); return new Date(y, mo, 1 + ((wd - f.getDay() + 7) % 7) + (k - 1) * 7); };
+    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let x = at(now.getFullYear());
+    if (x < today) x = at(now.getFullYear() + 1);
+    return iso(x);
+  }
+  if (d === 'nexthol') {
+    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), c: Date[] = [];
+    for (const y of [now.getFullYear(), now.getFullYear() + 1]) for (const md of ['01-01', '01-07', '02-23', '03-08', '05-01', '05-09', '06-12', '11-04']) c.push(new Date(y, +md.slice(0, 2) - 1, +md.slice(3)));
+    return iso(c.filter((x) => x >= today).sort((a, b) => a.getTime() - b.getTime())[0]);
+  }
   return d;
 }
 

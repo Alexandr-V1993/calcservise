@@ -17,7 +17,7 @@ const show = (f: Calc['fields'][number], raw: string): string => {
 
 /** Пример расчёта на значениях по умолчанию: уникальный для каждого калькулятора текст с реальными числами */
 export function buildExample(c: Calc): Example | null {
-  if (!c.compute || c.fields.some((f) => f.default.startsWith('today') || f.default.startsWith('next') || f.default === 'newyear')) return null;
+  if (!c.compute || c.fields.some((f) => f.default.startsWith('today') || f.default.startsWith('next') || f.default.startsWith('nth:') || f.default === 'newyear')) return null;
   const values: Values = Object.fromEntries(c.fields.map((f) => [f.id, resolveDefault(f.default)]));
   let out;
   try { out = c.compute(values); } catch { return null; }

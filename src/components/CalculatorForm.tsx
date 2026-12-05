@@ -81,7 +81,7 @@ export function CalculatorForm({ slug, category }: { slug: string; category: Cat
 }
 
 function FormInner({ calc }: { calc: Calc }) {
-  const [values, setValues] = useState<Values>(() => Object.fromEntries(calc.fields.map((f) => [f.id, f.default.startsWith('today') || f.default.startsWith('next') || f.default === 'newyear' ? '' : f.default])));
+  const [values, setValues] = useState<Values>(() => Object.fromEntries(calc.fields.map((f) => [f.id, f.default.startsWith('today') || f.default.startsWith('next') || f.default.startsWith('nth:') || f.default === 'newyear' ? '' : f.default])));
   const [ready, setReady] = useState(false);
   const [shared, setShared] = useState(false);
 
